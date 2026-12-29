@@ -5,7 +5,7 @@ ui-shell/dist/
 core-engine-rust/target/
 apps/tauri-shell/src-tauri/target/
 
-# Salidas temporales y caches
+# Salidas temporales, caches y HTMLs de referencia/juegos exportados
 .vercel/
 ui-shell/.vercel/
 ui-shell/android/app/build/
@@ -13,6 +13,10 @@ ui-shell/android/.gradle/
 ui-shell/android/build/
 ui-shell/android/app/src/main/assets/public/
 ui-shell/android/local.properties
+juegos-exportados/
+escaner_v87.html
+escaner_v89.html
+ui-shell/public/*_jugable.html
 *.log
 *.rar
 .DS_Store
