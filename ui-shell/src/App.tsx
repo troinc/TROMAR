@@ -15,6 +15,7 @@ import AnimationPanel from './components/AnimationPanel';
 import TourGuide, { type TourStep } from './components/TourGuide';
 import DraftsModal from './components/DraftsModal';
 import SettingsModal from './components/SettingsModal';
+import UpdateBanner from './components/UpdateBanner';
 import EasyPanel from './components/EasyPanel';
 import WorldPanel from './components/WorldPanel';
 import ToolboxPanel from './components/ToolboxPanel';
@@ -3781,6 +3782,7 @@ export default function App() {
           Importando recursos…
         </div>
       )}
+      <UpdateBanner />
     </div>
   );
 }

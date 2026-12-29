@@ -1,7 +1,9 @@
-import { useEffect } from 'react';
-import { Check, Cpu, Eye, Gauge, Layers, Settings, Sparkles, Wrench, X } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { Check, Cpu, Download, Eye, Gauge, Layers, RefreshCw, Settings, Sparkles, Wrench, X } from 'lucide-react';
 import type { RenderSettings, UiMode } from '../types';
 import type { DeviceProfile } from '../engine/device';
+import { APP_VERSION } from '../engine/project';
+import { APP_VERSION_CODE, checkForUpdate, triggerUpdateDownload, type RemoteVersionInfo } from '../engine/updater';
 import { Button, cx, Slider, Toggle } from './ui';
 
 interface Props {
@@ -65,6 +67,26 @@ const MODES: { id: UiMode; title: string; badge: string; desc: string; bullets: 
 ];
 
 export default function SettingsModal(p: Props) {
+  const [updStatus, setUpdStatus] = useState<'idle' | 'checking' | 'latest' | 'available' | 'error'>('idle');
+  const [updRemote, setUpdRemote] = useState<RemoteVersionInfo | null>(null);
+  const [updErr, setUpdErr] = useState('');
+
+  const handleCheckUpdate = async () => {
+    setUpdStatus('checking');
+    setUpdErr('');
+    const res = await checkForUpdate();
+    if (res.hasUpdate && res.remote) {
+      setUpdRemote(res.remote);
+      setUpdStatus('available');
+    } else if (res.error) {
+      setUpdErr(res.error);
+      setUpdStatus('error');
+    } else {
+      setUpdRemote(res.remote);
+      setUpdStatus('latest');
+    }
+  };
+
   useEffect(() => {
     if (!p.open) return;
     const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') p.onClose(); };
@@ -246,6 +268,33 @@ export default function SettingsModal(p: Props) {
                   <Gauge size={12} /> Guía
                 </Button>
               </div>
+            </div>
+          </div>
+
+          {/* Actualizaciones APK / Web */}
+          <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-line bg-ink-850/80 p-3">
+            <div className="min-w-0 flex-1">
+              <div className="flex items-center gap-1.5 text-[10.5px] font-semibold uppercase tracking-[0.09em] text-slate-300">
+                <RefreshCw size={13} className="text-emerald-400" /> Actualizaciones · v{APP_VERSION} (build {APP_VERSION_CODE})
+              </div>
+              <p className="mt-0.5 text-[10px] text-slate-400">
+                {updStatus === 'checking' && 'Buscando nueva versión…'}
+                {updStatus === 'latest' && 'Ya tienes la última versión instalada.'}
+                {updStatus === 'available' && updRemote && `Disponible v${updRemote.version}. ${updRemote.notes || ''}`}
+                {updStatus === 'error' && `No se pudo comprobar (${updErr}).`}
+                {updStatus === 'idle' && 'Comprueba si hay un APK o versión nueva disponible.'}
+              </p>
+            </div>
+            <div className="flex shrink-0 items-center gap-1.5">
+              {updStatus === 'available' && updRemote ? (
+                <Button variant="primary" size="sm" onClick={() => triggerUpdateDownload(updRemote)}>
+                  <Download size={12} /> Actualizar a nueva versión
+                </Button>
+              ) : (
+                <Button variant="subtle" size="sm" disabled={updStatus === 'checking'} onClick={() => void handleCheckUpdate()}>
+                  <RefreshCw size={12} className={updStatus === 'checking' ? 'animate-spin' : ''} /> Buscar
+                </Button>
+              )}
             </div>
           </div>
         </div>

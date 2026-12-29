@@ -1,0 +1,72 @@
+name: Build TROMAR Releases (APK + Windows EXE)
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - 'v*'
+
+jobs:
+  build-android-apk:
+    name: Build Android APK
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+          cache-dependency-path: ui-shell/package-lock.json
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '21'
+
+      - name: Install UI dependencies and build
+        working-directory: ui-shell
+        run: |
+          npm ci
+          npm run build
+
+      - name: Sync Capacitor Android
+        working-directory: ui-shell
+        run: npx cap sync android
+
+      - name: Build Debug APK
+        working-directory: ui-shell/android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug
+          cp app/build/outputs/apk/debug/app-debug.apk ../../TROMAR-Engine.apk
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: TROMAR-Engine-APK
+          path: ui-shell/TROMAR-Engine.apk
+
+  build-windows-native:
+    name: Build Windows Native (Rust + wgpu + Rapier3D)
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - name: Build Release Native Engine
+        working-directory: core-engine-rust
+        run: cargo build --release --workspace
+
+      - name: Package Windows Native
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path dist-native | Out-Null
+          Copy-Item core-engine-rust/target/release/tromar-native.exe dist-native/
+          Copy-Item core-engine-rust/target/release/tromar_bridge.dll dist-native/
+          Copy-Item scripts/run-native.ps1 dist-native/
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: TROMAR-Windows-Native
+          path: dist-native/
