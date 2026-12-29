@@ -1,0 +1,8 @@
+{
+  "appId": "com.tromar.engine",
+  "appName": "TROMAR Engine",
+  "webDir": "dist",
+  "server": {
+    "androidScheme": "https"
+  }
+}

@@ -1,0 +1,13 @@
+[package]
+name = "tromar-render"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Renderer nativo real sobre wgpu (Vulkan / DX12 / Metal / WebGPU) con shader WGSL PBR + ACES."
+
+[dependencies]
+wgpu.workspace = true
+bytemuck.workspace = true
+glam.workspace = true
+pollster.workspace = true
+tromar-core = { path = "../tromar-core" }

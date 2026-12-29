@@ -1,0 +1,31 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/tromar-core",
+    "crates/tromar-render",
+    "crates/tromar-physics",
+    "crates/tromar-bridge",
+    "crates/tromar-native",
+]
+
+[workspace.package]
+version = "0.2.0"
+edition = "2021"
+license = "MIT OR Apache-2.0"
+
+[workspace.dependencies]
+glam = { version = "0.29", features = ["serde"] }
+hecs = "0.10"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+bytemuck = { version = "1.21", features = ["derive"] }
+rapier3d = "0.22"
+wgpu = "24"
+winit = "0.30"
+pollster = "0.4"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+panic = "abort"

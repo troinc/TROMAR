@@ -1,0 +1,19 @@
+# Dependencias y compilaciones pesadas (no subir a GitHub)
+node_modules/
+ui-shell/node_modules/
+ui-shell/dist/
+core-engine-rust/target/
+apps/tauri-shell/src-tauri/target/
+
+# Salidas temporales y caches
+.vercel/
+ui-shell/.vercel/
+ui-shell/android/app/build/
+ui-shell/android/.gradle/
+ui-shell/android/build/
+ui-shell/android/app/src/main/assets/public/
+ui-shell/android/local.properties
+*.log
+*.rar
+.DS_Store
+Thumbs.db

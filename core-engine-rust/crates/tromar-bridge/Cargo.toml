@@ -1,0 +1,15 @@
+[package]
+name = "tromar-bridge"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Frontera C-ABI (cdylib/rlib) y futura integración Tauri IPC sobre ECS + Rapier3D + wgpu."
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+tromar-core = { path = "../tromar-core" }
+tromar-render = { path = "../tromar-render" }
+tromar-physics = { path = "../tromar-physics" }
+glam.workspace = true

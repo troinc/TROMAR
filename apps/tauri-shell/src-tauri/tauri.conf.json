@@ -1,0 +1,26 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "TROMAR Engine",
+  "version": "0.1.0",
+  "identifier": "com.tromar.engine",
+  "build": {
+    "frontendDist": "../../../ui-shell/dist",
+    "devUrl": "http://localhost:1420",
+    "beforeDevCommand": "cd ../../../ui-shell && npm run dev",
+    "beforeBuildCommand": "cd ../../../ui-shell && npm run build"
+  },
+  "app": {
+    "windows": [
+      {
+        "title": "TROMAR Engine v0.2.0",
+        "width": 1680,
+        "height": 980,
+        "minWidth": 1180,
+        "minHeight": 720,
+        "resizable": true,
+        "decorations": true
+      }
+    ]
+  },
+  "bundle": { "active": true, "targets": "all" }
+}

@@ -1,0 +1,15 @@
+[package]
+name = "tromar-native"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Ejecutable nativo de escritorio TROMAR (winit + wgpu PBR + Rapier3D + cargador .tromar)."
+
+[dependencies]
+tromar-core = { path = "../tromar-core" }
+tromar-physics = { path = "../tromar-physics" }
+tromar-render = { path = "../tromar-render" }
+wgpu.workspace = true
+winit.workspace = true
+glam.workspace = true
+pollster.workspace = true

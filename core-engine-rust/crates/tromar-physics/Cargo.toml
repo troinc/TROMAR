@@ -1,0 +1,12 @@
+[package]
+name = "tromar-physics"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Motor físico nativo real con Rapier3D (paso fijo 60 Hz, interpolación 120/144 Hz, raycast)."
+
+[dependencies]
+rapier3d.workspace = true
+tromar-core = { path = "../tromar-core" }
+glam.workspace = true
+hecs.workspace = true
