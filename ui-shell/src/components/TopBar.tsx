@@ -151,10 +151,17 @@ export default function TopBar(p: Props) {
   );
 
   return (
-    <header className="relative z-40 flex h-12 w-full max-w-full shrink-0 select-none items-center gap-0.5 overflow-x-clip whitespace-nowrap border-b border-line bg-ink-875 px-1.5 sm:px-2">
+    <header
+      style={{
+        paddingTop: 'env(safe-area-inset-top)',
+        paddingLeft: 'max(6px, env(safe-area-inset-left))',
+        paddingRight: 'max(6px, env(safe-area-inset-right))',
+      }}
+      className="relative z-40 flex min-h-[3rem] w-full max-w-full shrink-0 select-none items-center gap-0.5 overflow-x-clip whitespace-nowrap border-b border-line bg-ink-875 sm:gap-1"
+    >
       {/* Marca */}
-      <div className="flex shrink-0 items-center gap-1.5 pr-1">
-        <div className="grid h-7 w-7 place-items-center rounded-lg bg-gradient-to-br from-violet-500 to-indigo-600 shadow-glow">
+      <div className="flex shrink-0 items-center gap-1.5 pr-0.5 sm:pr-1">
+        <div className="grid h-7 w-7 place-items-center rounded-lg bg-gradient-to-br from-slate-700 to-slate-800 ring-1 ring-inset ring-white/10">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
             <path d="M12 2.5 20.5 7v10L12 21.5 3.5 17V7L12 2.5Z" stroke="white" strokeWidth="1.6" strokeLinejoin="round" opacity=".55" />
             <path d="M8 8.5h8M12 8.5v7.5" stroke="white" strokeWidth="2.1" strokeLinecap="round" />
@@ -163,18 +170,18 @@ export default function TopBar(p: Props) {
         <span className="hidden text-[12px] font-extrabold tracking-[0.09em] text-white sm:inline">TROMAR</span>
       </div>
 
-      <span className="mx-0.5 h-5 w-px shrink-0 bg-line" />
+      <span className="mx-0.5 hidden h-5 w-px shrink-0 bg-line sm:block" />
 
       {/* Proyecto activo (desplegable) */}
-      <div className="relative shrink-0">
+      <div className="relative min-w-0 shrink">
         <button type="button" onClick={() => setOpen(open === 'proyecto' ? null : 'proyecto')} aria-expanded={open === 'proyecto'}
           title={p.dirty ? `${p.projectName} · hay cambios sin guardar` : p.projectName}
-          className={cx('flex h-8 max-w-[96px] items-center gap-1 rounded-lg px-1.5 text-left transition-colors sm:max-w-[140px]',
+          className={cx('flex h-8 max-w-[78px] items-center gap-1 rounded-lg px-1.5 text-left transition-colors sm:max-w-[140px]',
             open === 'proyecto' ? 'bg-ink-700 text-white' : 'text-slate-200 hover:bg-white/[0.05]')}>
-          <FolderOpen size={13} className="shrink-0 text-violet-300" />
-          <span className="truncate text-[11.5px] font-semibold">{p.projectName}</span>
+          <FolderOpen size={13} className="hidden shrink-0 text-slate-400 sm:block" />
+          <span className="truncate text-[11px] font-semibold sm:text-[11.5px]">{p.projectName}</span>
           {p.dirty && <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-amber-400 pulse-dot" aria-label="Cambios sin guardar" />}
-          <ChevronDown size={12} className="shrink-0 text-slate-500" />
+          <ChevronDown size={11} className="shrink-0 text-slate-500" />
         </button>
         {open === 'proyecto' && (
           <div className="fade-up absolute left-0 top-full z-50 mt-1.5 w-64 rounded-xl border border-line-strong bg-ink-800 p-1.5 shadow-pop">
@@ -221,6 +228,21 @@ export default function TopBar(p: Props) {
         </button>
         {open === 'movil' && (
           <div className="fade-up absolute left-0 top-full z-50 mt-1.5 max-h-[75dvh] w-[min(280px,calc(100vw-16px))] overflow-y-auto rounded-xl border border-line-strong bg-ink-800 p-1.5 shadow-pop">
+            <div className="mb-1 flex items-center gap-1.5 border-b border-line pb-1.5 sm:hidden">
+              {p.onOpenSettings && (
+                <button type="button" onClick={() => { setOpen(null); p.onOpenSettings?.(); }}
+                  className="flex flex-1 items-center justify-center gap-1.5 rounded-lg bg-ink-900 px-2 py-1.5 text-[11px] font-semibold text-slate-200 ring-1 ring-inset ring-line">
+                  <Settings size={13} /> Ajustes
+                </button>
+              )}
+              {p.onToggleRecord && (
+                <button type="button" disabled={p.recSupported === false} onClick={() => { setOpen(null); p.onToggleRecord?.(); }}
+                  className="flex flex-1 items-center justify-center gap-1.5 rounded-lg bg-ink-900 px-2 py-1.5 text-[11px] font-semibold text-red-300 ring-1 ring-inset ring-line disabled:opacity-40">
+                  {p.recording ? <Square size={11} fill="currentColor" /> : <Circle size={11} fill="currentColor" />}
+                  {p.recording ? 'Parar REC' : 'Grabar'}
+                </button>
+              )}
+            </div>
             {Object.keys(menus).map((name) => (
               <div key={name}>
                 <div className="px-2.5 pb-1 pt-2 text-[9px] font-semibold uppercase tracking-[0.14em] text-slate-500">{name}</div>
@@ -246,7 +268,7 @@ export default function TopBar(p: Props) {
           </button>
         )}
 
-        {/* Grabación de video del viewport */}
+        {/* Grabación de video del viewport (en móvil va dentro del menú ≡ para no cortar Exportar) */}
         {p.onToggleRecord && (
           <button type="button" onClick={p.onToggleRecord} disabled={p.recSupported === false}
             title={p.recSupported === false
@@ -255,21 +277,21 @@ export default function TopBar(p: Props) {
                 ? 'Detener grabación y guardar en Descargas'
                 : 'Grabar video del viewport y descargar al detener'}
             aria-label={p.recording ? 'Detener grabación' : 'Grabar viewport'}
-            className={cx('inline-flex h-8 shrink-0 items-center gap-1 rounded-lg px-2 text-[11px] font-semibold ring-1 ring-inset transition-colors disabled:opacity-40',
+            className={cx('hidden h-8 shrink-0 items-center gap-1 rounded-lg px-2 text-[11px] font-semibold ring-1 ring-inset transition-colors disabled:opacity-40 sm:inline-flex',
               p.recording
                 ? 'bg-red-600 text-white ring-red-400/60 hover:bg-red-500'
                 : 'bg-ink-925 text-red-300 ring-line hover:bg-red-500/15')}>
             {p.recording ? <Square size={10} fill="currentColor" /> : <Circle size={10} fill="currentColor" />}
-            <span className="hidden font-mono text-[10px] sm:inline">
+            <span className="font-mono text-[10px]">
               {p.recording ? `${Math.floor((p.recSeconds ?? 0) / 60)}:${String(Math.floor((p.recSeconds ?? 0) % 60)).padStart(2, '0')}` : 'REC'}
             </span>
           </button>
         )}
 
-        {/* Configuraciones (Modo Fácil / Medio / Detallado) */}
+        {/* Configuraciones (en móvil va dentro del menú ≡ para dar espacio a Exportar) */}
         {p.onOpenSettings && (
           <button type="button" onClick={p.onOpenSettings} title="Configuraciones (Modo Fácil / Medio / Detallado)" aria-label="Configuraciones"
-            className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-ink-925 text-slate-200 ring-1 ring-inset ring-line transition-colors hover:bg-ink-800 hover:text-white">
+            className="hidden h-8 w-8 shrink-0 place-items-center rounded-lg bg-ink-925 text-slate-200 ring-1 ring-inset ring-line transition-colors hover:bg-ink-800 hover:text-white sm:grid">
             <Settings size={14} />
           </button>
         )}
@@ -332,11 +354,11 @@ export default function TopBar(p: Props) {
         {/* Selector de workspace */}
         <div className="relative" data-tour="topbar-workspaces">
           <button type="button" onClick={() => setOpen(open === 'workspace' ? null : 'workspace')} aria-expanded={open === 'workspace'} title="Cambiar de workspace"
-            className={cx('inline-flex h-8 items-center gap-1 rounded-lg px-2 text-[11.5px] font-semibold ring-1 ring-inset transition-colors',
-              open === 'workspace' ? 'bg-violet-600 text-white ring-violet-500' : 'bg-violet-600/15 text-violet-200 ring-violet-500/35 hover:bg-violet-600/25')}>
+            className={cx('inline-flex h-8 items-center gap-1 rounded-lg px-1.5 text-[11.5px] font-semibold ring-1 ring-inset transition-colors sm:px-2',
+              open === 'workspace' ? 'bg-slate-700 text-white ring-slate-500' : 'bg-ink-925 text-slate-200 ring-line hover:bg-ink-800')}>
             <ActiveIcon size={13} className="shrink-0" />
             <span className="hidden max-w-[132px] truncate sm:inline">{active.label ?? p.workspace}</span>
-            <ChevronDown size={12} className="shrink-0 opacity-70" />
+            <ChevronDown size={11} className="hidden shrink-0 opacity-70 sm:block" />
           </button>
           {open === 'workspace' && (
             <div className="fade-up absolute right-0 top-full z-50 mt-1.5 w-72 rounded-xl border border-line-strong bg-ink-800 p-1.5 shadow-pop">
@@ -363,9 +385,9 @@ export default function TopBar(p: Props) {
         {/* Rendimiento real medido por el render loop (aislado: no re-renderiza App.tsx) */}
         <TopBarFpsPill />
 
-        {/* Acción principal */}
-        <button type="button" data-tour="topbar-export" onClick={p.onOpenExport} title="Exportar proyecto (Ctrl+E)"
-          className="inline-flex h-8 shrink-0 items-center gap-1 rounded-lg bg-violet-600 px-2.5 text-[11.5px] font-bold text-white shadow-glow transition-colors hover:bg-violet-500">
+        {/* Acción principal (siempre visible completa incluso en pantallas de 320 px) */}
+        <button type="button" data-tour="topbar-export" onClick={p.onOpenExport} title="Exportar proyecto (Ctrl+E)" aria-label="Exportar proyecto"
+          className="inline-flex h-8 shrink-0 items-center justify-center gap-1 rounded-lg bg-slate-100 px-2.5 text-[11.5px] font-bold text-ink-950 transition-colors hover:bg-white">
           <Download size={13} /> <span className="hidden sm:inline">Exportar</span>
         </button>
       </div>

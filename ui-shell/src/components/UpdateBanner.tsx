@@ -41,7 +41,8 @@ export default function UpdateBanner() {
     <div
       role="status"
       aria-live="polite"
-      className="fixed bottom-12 left-1/2 z-[140] flex w-[calc(100%-1.5rem)] max-w-md -translate-x-1/2 items-start gap-2.5 rounded-xl border border-emerald-400/40 bg-ink-875/95 p-3 shadow-panel backdrop-blur"
+      style={{ bottom: 'calc(3rem + env(safe-area-inset-bottom))' }}
+      className="fixed left-1/2 z-[140] flex w-[calc(100%-1.5rem)] max-w-md -translate-x-1/2 items-start gap-2.5 rounded-xl border border-emerald-400/40 bg-ink-875/95 p-3 shadow-panel backdrop-blur"
     >
       <span className="mt-0.5 grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-emerald-500/20 text-emerald-300 ring-1 ring-inset ring-emerald-400/35">
         {isAndroid ? <Download size={15} /> : <RefreshCw size={15} />}

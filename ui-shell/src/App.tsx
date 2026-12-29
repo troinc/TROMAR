@@ -3622,8 +3622,11 @@ export default function App() {
         )}
       </main>
 
-      {/* Barra de estado */}
-      <footer className="flex h-7 shrink-0 select-none items-center gap-2 overflow-hidden whitespace-nowrap border-t border-line bg-ink-900 px-3 text-[10px] text-slate-500">
+      {/* Barra de estado (respeta el área segura inferior en Android/iOS) */}
+      <footer
+        style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}
+        className="flex min-h-[1.75rem] shrink-0 select-none items-center gap-2 overflow-hidden whitespace-nowrap border-t border-line bg-ink-900 px-3 text-[10px] text-slate-500"
+      >
         <span className="flex shrink-0 items-center gap-1.5 text-emerald-300"><span className="h-1.5 w-1.5 rounded-full bg-emerald-400" /> {statusText}</span>
         <span className="text-slate-700">|</span>
         <span className="shrink-0">Workspace: <span className="text-slate-300">{workspace}</span></span>
@@ -3632,7 +3635,7 @@ export default function App() {
         <div className="ml-auto flex shrink-0 items-center gap-2 font-mono text-[10px]">
           <span className="hidden md:inline">{doc.nodes.length} obj · {doc.keyframes.length} claves · {doc.resources.length} rec</span>
           <span className="hidden h-1.5 w-1.5 rounded-full bg-emerald-400 lg:block" />
-          <span className="hidden lg:inline">WebGL local · puente nativo Fase 2 pendiente</span>
+          <span className="hidden lg:inline">WebGL2 + Rapier3D · core Rust disponible</span>
         </div>
       </footer>
 
